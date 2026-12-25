@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="us-ascii"?>
+<!DOCTYPE search SYSTEM "behaviorsearch.dtd">
+<search>
+    <bsearchVersionNumber>1.10</bsearchVersionNumber>
+    <modelInfo>
+        <modelFile>Wolf_Sheep_Predation.nlogox</modelFile>
+        <modelSetupCommands>setup</modelSetupCommands>
+        <modelStepCommands>go</modelStepCommands>
+        <modelStopCondition></modelStopCondition>
+        <modelStepLimit>500</modelStepLimit>
+        <modelMetricReporter>count wolves</modelMetricReporter>
+        <modelMeasureIf>true</modelMeasureIf>
+    </modelInfo>
+    <fitnessInfo>
+        <fitnessMinimized>false</fitnessMinimized>
+        <fitnessCollecting>SUM_ACROSS_STEPS</fitnessCollecting>
+        <fitnessSamplingReplications>5</fitnessSamplingReplications>
+        <fitnessCombineReplications>MEAN</fitnessCombineReplications>
+    </fitnessInfo>
+    <searchSpace>
+        <paramSpec>["model-version" "sheep-wolves-grass"]</paramSpec>
+        <paramSpec>["show-energy?" false]</paramSpec>
+        <paramSpec>["initial-number-sheep" [10 10 250]]</paramSpec>
+        <paramSpec>["initial-number-wolves" [10 10 250]]</paramSpec>
+        <paramSpec>["grass-regrowth-time" [20 5 100]]</paramSpec>
+        <paramSpec>["sheep-gain-from-food" [1 1 10]]</paramSpec>
+        <paramSpec>["wolf-gain-from-food" [5 5 100]]</paramSpec>
+        <paramSpec>["sheep-reproduce" [1 1 20]]</paramSpec>
+        <paramSpec>["wolf-reproduce" [1 1 20]]</paramSpec>
+    </searchSpace>
+    <searchMethod type="StandardGA">
+        <searchMethodParameter name="mutation-rate" value="0.03"/>
+        <searchMethodParameter name="population-size" value="50"/>
+        <searchMethodParameter name="crossover-rate" value="0.7"/>
+        <searchMethodParameter name="population-model" value="generational"/>
+        <searchMethodParameter name="tournament-size" value="3"/>
+    </searchMethod>
+    <chromosomeRepresentation type="GrayBinaryChromosome"/>
+    <caching>true</caching>
+    <evaluationLimit>5000</evaluationLimit>
+    <bestCheckingNumReplications>0</bestCheckingNumReplications>
+</search>
